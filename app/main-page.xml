@@ -1,9 +1,17 @@
-<Page xmlns="http://schemas.nativescript.org/tns.xsd" navigatingTo="navigatingTo">
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" xmlns:Lottie="@nativescript-community/ui-lottie"
+ navigatingTo="navigatingTo">
     <ActionBar title="My App" icon="" />
 
     <StackLayout class="p-20">
         <Label text="Tap the button" class="h1 text-center" />
-        <Button text="TAP" tap="{{ onTap }}" class="-primary" />
-        <Label text="{{ message }}" class="h2 text-center" textWrap="true" />
+        <Button text="Start audio recording" tap="{{ startRecordingAudio }}" class="-primary" visibility="{{ !isRecording && !playInProgress ? 'visible' : 'collapsed' }}" />
+        <Lottie:LottieView src="~/assets/audio-wave.json" height="130" loop="true" autoPlay="true" visibility="{{ isRecording ? 'visible' : 'collapsed' }}"/>
+        <Button text="Stop audio recording" tap="{{ stopRecording }}" visibility="{{ isRecording ? 'visible' : 'collapsed' }}" class="-primary"  />
+        <Lottie:LottieView src="~/assets/audio-wave.json" height="130" loop="true" autoPlay="true" visibility="{{ playInProgress ? 'visible' : 'collapsed' }}"/>
+        <Button text="Stop Audio" tap="{{ stopAudio }}" visibility="{{ playInProgress ? 'visible' : 'collapsed' }}" class="-primary"  />
+        <Button text="Play audio" tap="{{ inAppPlay }}" class="-primary"  visibility="{{ canPlay && !playInProgress ? 'visible' : 'collapsed' }}"/>
+        <!-- <Button text="Play locally audio" tap="{{ playAudio }}" class="-primary"  visibility="{{ canPlay && !playInProgress ? 'visible' : 'collapsed' }}"/> -->
+
+        <!-- <Label text="{{ isRecording }}" class="h2 text-center" textWrap="true" /> -->
     </StackLayout>
 </Page>
